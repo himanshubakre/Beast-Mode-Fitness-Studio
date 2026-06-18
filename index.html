@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Beast Mode Fitness Studio — Navi Mumbai</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+        font-family: "Poppins", sans-serif;
+      }
+
+      :root {
+        --black: #0a0a0a;
+        --red: #ff3131;
+        --blue: #00e5ff;
+        --white: #ffffff;
+        --glass: rgba(255, 255, 255, 0.08);
+      }
+
+      body {
+        background: var(--black);
+        color: var(--white);
+        overflow-x: hidden;
+      }
+
+      /* Animated Background */
+
+      body::before {
+        content: "";
+        position: fixed;
+        width: 500px;
+        height: 500px;
+        background: var(--red);
+        filter: blur(220px);
+        opacity: 0.15;
+        top: -150px;
+        left: -150px;
+        z-index: -2;
+        animation: floatRed 8s infinite alternate;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        width: 450px;
+        height: 450px;
+        background: var(--blue);
+        filter: blur(220px);
+        opacity: 0.12;
+        bottom: -150px;
+        right: -150px;
+        z-index: -2;
+        animation: floatBlue 10s infinite alternate;
+      }
+
+      @keyframes floatRed {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(80px);
+        }
+      }
+
+      @keyframes floatBlue {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateX(-80px);
+        }
+      }
+
+      /* Scrollbar */
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #111;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(var(--red), var(--blue));
+        border-radius: 10px;
+      }
+
+      /* Navbar */
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(10, 10, 10, 0.75);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      nav {
+        max-width: 1300px;
+        margin: auto;
+        padding: 18px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 900;
+        letter-spacing: 1px;
+      }
+
+      .logo span {
+        color: var(--red);
+        text-shadow: 0 0 10px var(--red), 0 0 25px var(--red);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--blue);
+      }
+
+      .nav-btn {
+        background: linear-gradient(135deg, var(--red), var(--blue));
+
+        color: white;
+        padding: 13px 26px;
+        border-radius: 40px;
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 0 25px rgba(255, 49, 49, 0.6);
+        transition: 0.4s;
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0 40px var(--blue);
+      }
+
+      /* Mobile Menu */
+
+      .menu-btn {
+        display: none;
+        font-size: 2rem;
+        cursor: pointer;
+      }
+
+      /* Hero */
+
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 120px 8% 80px;
+        position: relative;
+      }
+
+      .hero-content {
+        max-width: 900px;
+        animation: fadeUp 1.2s ease;
+      }
+
+      .hero small {
+        color: var(--blue);
+        letter-spacing: 3px;
+        font-weight: 700;
+      }
+
+      .hero h1 {
+        font-size: 4.8rem;
+        line-height: 1.1;
+        margin: 20px 0;
+        font-weight: 900;
+      }
+
+      .hero h1 span {
+        color: var(--red);
+        text-shadow: 0 0 20px var(--red);
+      }
+
+      .hero p {
+        font-size: 1.15rem;
+        color: #cccccc;
+        max-width: 700px;
+        margin: auto;
+        line-height: 1.8;
+      }
+
+      .hero-buttons {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        padding: 16px 34px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.4s;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--red), var(--blue));
+        color: white;
+        box-shadow: 0 0 35px rgba(255, 49, 49, 0.6);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+      }
+
+      .btn-secondary {
+        border: 2px solid var(--blue);
+        color: var(--blue);
+        backdrop-filter: blur(15px);
+      }
+
+      .btn-secondary:hover {
+        background: var(--blue);
+        color: black;
+        box-shadow: 0 0 30px var(--blue);
+      }
+
+      /* Floating stats */
+
+      .stats {
+        margin-top: 70px;
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+
+      .stat-card {
+        background: var(--glass);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(18px);
+        padding: 25px 35px;
+        border-radius: 20px;
+        min-width: 180px;
+        box-shadow: 0 0 30px rgba(0, 229, 255, 0.15);
+      }
+
+      .stat-card h3 {
+        color: var(--red);
+        font-size: 2rem;
+      }
+
+      .stat-card p {
+        margin-top: 8px;
+        color: #ddd;
+      }
+      /* Common Section Styling */
+
+      section {
+        padding: 90px 8%;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title small {
+        color: var(--blue);
+        font-size: 0.95rem;
+        letter-spacing: 3px;
+        font-weight: 700;
+      }
+
+      .section-title h2 {
+        margin-top: 12px;
+        font-size: 3rem;
+        font-weight: 800;
+      }
+
+      .section-title h2 span {
+        color: var(--red);
+        text-shadow: 0 0 18px var(--red);
+      }
+
+      /* Membership Plans */
+
+      .plans-container {
+        max-width: 1300px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .plan-card {
+        background: var(--glass);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 25px;
+        padding: 40px 30px;
+        text-align: center;
+        backdrop-filter: blur(20px);
+        transition: 0.5s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .plan-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 49, 49, 0.15),
+          rgba(0, 229, 255, 0.15)
+        );
+        opacity: 0;
+        transition: 0.5s;
+      }
+
+      .plan-card:hover::before {
+        opacity: 1;
+      }
+
+      .plan-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 0 35px rgba(0, 229, 255, 0.35);
+      }
+
+      .plan-card h3 {
+        position: relative;
+        font-size: 1.7rem;
+        margin-bottom: 15px;
+      }
+
+      .price {
+        position: relative;
+        color: var(--red);
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+      }
+
+      .plan-card ul {
+        position: relative;
+        list-style: none;
+      }
+
+      .plan-card ul li {
+        margin: 15px 0;
+        color: #ddd;
+      }
+
+      .plan-btn {
+        position: relative;
+        display: inline-block;
+        margin-top: 25px;
+        padding: 13px 28px;
+        border-radius: 35px;
+        text-decoration: none;
+        color: white;
+        background: linear-gradient(135deg, var(--red), var(--blue));
+        font-weight: 700;
+        box-shadow: 0 0 25px rgba(255, 49, 49, 0.5);
+      }
+
+      /* Trainers */
+
+      .trainers-grid {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+      }
+
+      .trainer-card {
+        background: var(--glass);
+        border-radius: 25px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        transition: 0.5s;
+      }
+
+      .trainer-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 0 35px rgba(255, 49, 49, 0.35);
+      }
+
+      .trainer-image {
+        height: 320px;
+        background: linear-gradient(135deg, #161616, #222);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 5rem;
+      }
+
+      .trainer-content {
+        padding: 25px;
+        text-align: center;
+      }
+
+      .trainer-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+      }
+
+      .trainer-content span {
+        color: var(--blue);
+        font-weight: 600;
+      }
+
+      .trainer-content p {
+        color: #cccccc;
+        margin-top: 15px;
+        line-height: 1.7;
+      }
+
+      /* Entrance Animation */
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(60px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+
+      @media (max-width: 900px) {
+        .hero h1 {
+          font-size: 3.5rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          padding: 15px 5%;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .menu-btn {
+          display: block;
+        }
+
+        .hero h1 {
+          font-size: 2.6rem;
+        }
+
+        .section-title h2 {
+          font-size: 2.2rem;
+        }
+
+        .stats {
+          gap: 15px;
+        }
+
+        .stat-card {
+          width: 100%;
+        }
+      }
+
+      /* ===== HTML STARTS ===== */
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+
+    <header>
+      <nav>
+        <div class="logo">BEAST <span>MODE</span></div>
+
+        <div class="nav-links">
+          <a href="#plans">Plans</a>
+          <a href="#trainers">Trainers</a>
+          <a href="#transformations">Results</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <a href="#plans" class="nav-btn"> Start Transformation </a>
+
+        <div class="menu-btn">☰</div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+      <div class="hero-content">
+        <small>NO EXCUSES • ONLY RESULTS</small>
+
+        <h1>
+          Build Your
+          <span>Strongest Version</span>
+        </h1>
+
+        <p>
+          Transform your body with expert trainers, world-class equipment,
+          customized nutrition guidance, and a motivating community at Beast
+          Mode Fitness Studio — Navi Mumbai.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#plans" class="btn-primary"> Join Today </a>
+
+          <a href="#transformations" class="btn-secondary">
+            View Transformations
+          </a>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <h3>500+</h3>
+
+            <p>Members Transformed</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>10+</h3>
+
+            <p>Expert Trainers</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>5★</h3>
+
+            <p>Member Ratings</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Plans -->
+
+    <section id="plans">
+      <div class="section-title">
+        <small>MEMBERSHIP</small>
+
+        <h2>
+          Choose Your
+          <span>Beast Plan</span>
+        </h2>
+      </div>
+
+      <div class="plans-container">
+        <div class="plan-card">
+          <h3>Monthly</h3>
+
+          <div class="price">₹2,499</div>
+
+          <ul>
+            <li>Unlimited Gym Access</li>
+            <li>Fitness Assessment</li>
+            <li>Basic Diet Guidance</li>
+            <li>Locker Facility</li>
+          </ul>
+
+          <a href="#" class="plan-btn"> Get Started </a>
+        </div>
+
+        <div class="plan-card">
+          <h3>Quarterly</h3>
+
+          <div class="price">₹6,499</div>
+
+          <ul>
+            <li>Everything in Monthly</li>
+            <li>Advanced Workout Plans</li>
+            <li>Progress Tracking</li>
+            <li>Priority Support</li>
+          </ul>
+
+          <a href="#" class="plan-btn"> Best Value </a>
+        </div>
+
+        <div class="plan-card">
+          <h3>Annual</h3>
+
+          <div class="price">₹22,999</div>
+
+          <ul>
+            <li>Unlimited Access</li>
+            <li>Complete Diet Program</li>
+            <li>Body Analysis</li>
+            <li>Exclusive Workshops</li>
+          </ul>
+
+          <a href="#" class="plan-btn"> Transform Now </a>
+        </div>
+
+        <div class="plan-card">
+          <h3>Personal Training</h3>
+
+          <div class="price">₹8,999/mo</div>
+
+          <ul>
+            <li>1-on-1 Coaching</li>
+            <li>Custom Workout</li>
+            <li>Nutrition Monitoring</li>
+            <li>Weekly Review</li>
+          </ul>
+
+          <a href="#" class="plan-btn"> Become Beast </a>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
+<!-- Trainers Section -->
+
+<section id="trainers">
+  <div class="section-title">
+    <small>EXPERT COACHES</small>
+
+    <h2>
+      Meet Our
+      <span>Beast Trainers</span>
+    </h2>
+  </div>
+
+  <div class="trainers-grid">
+    <div class="trainer-card">
+      <div class="trainer-image">💪</div>
+
+      <div class="trainer-content">
+        <h3>Rahul Sharma</h3>
+
+        <span>Strength & Muscle Coach</span>
+
+        <p>
+          8+ years of experience in bodybuilding, strength training and
+          transformation programs.
+        </p>
+      </div>
+    </div>
+
+    <div class="trainer-card">
+      <div class="trainer-image">🏋️</div>
+
+      <div class="trainer-content">
+        <h3>Ayesha Khan</h3>
+
+        <span>Fat Loss Specialist</span>
+
+        <p>
+          Helping members achieve sustainable weight loss through scientific
+          training and nutrition guidance.
+        </p>
+      </div>
+    </div>
+
+    <div class="trainer-card">
+      <div class="trainer-image">🥇</div>
+
+      <div class="trainer-content">
+        <h3>Vikram Patil</h3>
+
+        <span>Functional Fitness Expert</span>
+
+        <p>
+          Certified trainer specializing in mobility, athletic performance, and
+          injury prevention.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Transformation Gallery -->
+
+<section id="transformations">
+  <div class="section-title">
+    <small>REAL RESULTS</small>
+
+    <h2>
+      Member
+      <span>Transformations</span>
+    </h2>
+  </div>
+
+  <div class="plans-container">
+    <div class="plan-card">
+      <div class="trainer-image">🔥</div>
+
+      <h3>90 Days Transformation</h3>
+
+      <p>
+        Lost 15 kg with consistent workouts, diet discipline, and expert
+        coaching.
+      </p>
+    </div>
+
+    <div class="plan-card">
+      <div class="trainer-image">⚡</div>
+
+      <h3>Muscle Gain Journey</h3>
+
+      <p>
+        Built lean muscle and improved strength with personalized training
+        routines.
+      </p>
+    </div>
+
+    <div class="plan-card">
+      <div class="trainer-image">🏆</div>
+
+      <h3>Complete Lifestyle Change</h3>
+
+      <p>
+        Improved fitness, confidence, and overall health through our
+        transformation program.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+
+<section id="why-us">
+  <div class="section-title">
+    <small>WHY BEAST MODE</small>
+
+    <h2>
+      Why Choose
+      <span>Our Studio</span>
+    </h2>
+  </div>
+
+  <div class="plans-container">
+    <div class="plan-card">
+      <div class="trainer-image">🎓</div>
+
+      <h3>Certified Trainers</h3>
+
+      <p>
+        Train with highly experienced professionals who create safe and
+        effective workout plans.
+      </p>
+    </div>
+
+    <div class="plan-card">
+      <div class="trainer-image">🏋️‍♂️</div>
+
+      <h3>Modern Equipment</h3>
+
+      <p>
+        Premium machines, free weights, and advanced fitness technology for
+        every goal.
+      </p>
+    </div>
+
+    <div class="plan-card">
+      <div class="trainer-image">🥗</div>
+
+      <h3>Customized Diet Plans</h3>
+
+      <p>
+        Personalized nutrition strategies designed according to your body type
+        and fitness goals.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- BMI Calculator Section -->
+
+<section id="bmi">
+  <div class="section-title">
+    <small>FITNESS ANALYSIS</small>
+
+    <h2>
+      Calculate Your
+      <span>BMI Score</span>
+    </h2>
+  </div>
+
+  <div class="bmi-container">
+    <div class="bmi-card">
+      <h3>Body Mass Index Calculator</h3>
+
+      <p>Enter your height and weight to know your BMI category.</p>
+
+      <div class="input-group">
+        <input type="number" id="height" placeholder="Height (cm)" />
+      </div>
+
+      <div class="input-group">
+        <input type="number" id="weight" placeholder="Weight (kg)" />
+      </div>
+
+      <button onclick="calculateBMI()" class="plan-btn">Calculate BMI</button>
+
+      <div id="result">Your BMI result will appear here</div>
+    </div>
+  </div>
+</section>
+
+<!-- Additional BMI Styling -->
+
+<style>
+  .bmi-container {
+    max-width: 700px;
+    margin: auto;
+  }
+
+  .bmi-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(0, 229, 255, 0.2);
+  }
+
+  .bmi-card h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+
+  .bmi-card p {
+    color: #cccccc;
+    margin-bottom: 30px;
+  }
+
+  .input-group input {
+    width: 100%;
+    margin: 12px 0;
+    padding: 18px;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  .input-group input:focus {
+    border-color: #00e5ff;
+    box-shadow: 0 0 20px #00e5ff;
+  }
+
+  #result {
+    margin-top: 25px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #00e5ff;
+  }
+</style>
+
+<!-- Success Stories -->
+
+<section id="stories">
+  <div class="section-title">
+    <small>SUCCESS STORIES</small>
+
+    <h2>
+      What Our
+      <span>Members Say</span>
+    </h2>
+  </div>
+
+  <div class="trainers-grid">
+    <div class="trainer-card">
+      <div class="trainer-content">
+        <h3>★★★★★</h3>
+
+        <p>
+          "I lost 12 kg in just 4 months. The trainers kept me motivated every
+          single day."
+        </p>
+
+        <span>— Rohit M.</span>
+      </div>
+    </div>
+
+    <div class="trainer-card">
+      <div class="trainer-content">
+        <h3>★★★★★</h3>
+
+        <p>
+          "The personal training and diet guidance completely changed my
+          lifestyle and confidence."
+        </p>
+
+        <span>— Sneha K.</span>
+      </div>
+    </div>
+
+    <div class="trainer-card">
+      <div class="trainer-content">
+        <h3>★★★★★</h3>
+
+        <p>
+          "Best gym experience in Navi Mumbai. Modern equipment and an amazing
+          atmosphere."
+        </p>
+
+        <span>— Arjun P.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Location Section -->
+
+<section id="location">
+  <div class="section-title">
+    <small>VISIT US</small>
+
+    <h2>
+      Find Our
+      <span>Fitness Studio</span>
+    </h2>
+  </div>
+
+  <div class="bmi-container">
+    <div class="bmi-card">
+      <h3>Beast Mode Fitness Studio</h3>
+
+      <p>Sector 15, Navi Mumbai, Maharashtra</p>
+
+      <iframe
+        src="https://www.google.com/maps?q=Navi+Mumbai&output=embed"
+        width="100%"
+        height="350"
+        style="border: 0; border-radius: 20px"
+        allowfullscreen=""
+        loading="lazy"
+      >
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- JavaScript BMI Calculator -->
+
+<script>
+  function calculateBMI() {
+    let height = document.getElementById("height").value;
+
+    let weight = document.getElementById("weight").value;
+
+    if (height === "" || weight === "") {
+      document.getElementById("result").innerHTML = "Please enter valid values";
+
+      return;
+    }
+
+    let bmi = weight / ((height / 100) * (height / 100));
+
+    let category = "";
+
+    if (bmi < 18.5) {
+      category = "Underweight";
+    } else if (bmi < 25) {
+      category = "Healthy";
+    } else if (bmi < 30) {
+      category = "Overweight";
+    } else {
+      category = "Obese";
+    }
+
+    document.getElementById("result").innerHTML =
+      "Your BMI: " + bmi.toFixed(1) + " — " + category;
+  }
+</script>
+<!-- WhatsApp Transformation CTA -->
+
+<section id="contact">
+
+  <div class="section-title">
+  
+  <small>JOIN THE BEAST FAMILY</small>
+  
+  <h2>
+  Start Your
+  <span>Transformation Today</span>
+  </h2>
+  
+  </div>
+  
+  
+  <div class="whatsapp-box">
+  
+  <h3>
+  Ready to Unlock Your Strongest Version?
+  </h3>
+  
+  <p>
+  Message our fitness experts on WhatsApp and get a
+  personalized membership recommendation, free fitness
+  assessment, and a special joining offer.
+  </p>
+  
+  
+  <a 
+  href="https://wa.me/919876543210?text=Hello%20Beast%20Mode%20Fitness%20Studio,%20I%20want%20to%20start%20my%20fitness%20transformation."
+  target="_blank"
+  class="whatsapp-btn">
+  
+  💬 Start Transformation
+  
+  </a>
+  
+  
+  </div>
+  
+  </section>
+  
+  
+  
+  <!-- Footer -->
+  
+  <footer>
+  
+  <div class="footer-content">
+  
+  <div class="footer-logo">
+  BEAST <span>MODE</span>
+  </div>
+  
+  
+  <p>
+  Premium fitness studio in Navi Mumbai dedicated to
+  building stronger, healthier, and more confident lives.
+  </p>
+  
+  
+  <div class="footer-links">
+  
+  <a href="#plans">Membership</a>
+  
+  <a href="#trainers">Trainers</a>
+  
+  <a href="#transformations">Results</a>
+  
+  <a href="#location">Location</a>
+  
+  </div>
+  
+  
+  <p class="copyright">
+  © 2026 Beast Mode Fitness Studio — Navi Mumbai.
+  All Rights Reserved.
+  </p>
+  
+  
+  </div>
+  
+  </footer>
+  
+  
+  
+  <!-- Additional CSS -->
+  
+  <style>
+  
+  
+  /* WhatsApp CTA */
+  
+  
+  .whatsapp-box{
+  
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+  padding:50px 35px;
+  
+  background:rgba(255,255,255,.08);
+  
+  backdrop-filter:blur(25px);
+  
+  border:1px solid rgba(255,255,255,.15);
+  
+  border-radius:30px;
+  
+  box-shadow:
+  0 0 40px rgba(255,49,49,.25);
+  
+  animation:
+  glow 3s infinite alternate;
+  
+  }
+  
+  
+  .whatsapp-box h3{
+  
+  font-size:2rem;
+  
+  margin-bottom:20px;
+  
+  }
+  
+  
+  .whatsapp-box p{
+  
+  color:#cccccc;
+  
+  line-height:1.8;
+  
+  margin-bottom:35px;
+  
+  }
+  
+  
+  
+  .whatsapp-btn{
+  
+  display:inline-block;
+  
+  padding:18px 35px;
+  
+  background:
+  linear-gradient(135deg,
+  #25D366,
+  #00E5FF);
+  
+  color:white;
+  
+  text-decoration:none;
+  
+  font-weight:800;
+  
+  border-radius:50px;
+  
+  transition:.4s;
+  
+  box-shadow:
+  0 0 30px #25D366;
+  
+  }
+  
+  
+  .whatsapp-btn:hover{
+  
+  transform:
+  translateY(-6px)
+  scale(1.05);
+  
+  }
+  
+  
+  
+  /* Footer */
+  
+  
+  footer{
+  
+  padding:60px 8% 40px;
+  
+  text-align:center;
+  
+  border-top:
+  1px solid rgba(255,255,255,.1);
+  
+  background:
+  rgba(255,255,255,.03);
+  
+  backdrop-filter:blur(15px);
+  
+  }
+  
+  
+  .footer-logo{
+  
+  font-size:2rem;
+  
+  font-weight:900;
+  
+  margin-bottom:15px;
+  
+  }
+  
+  
+  .footer-logo span{
+  
+  color:#FF3131;
+  
+  text-shadow:
+  0 0 20px #FF3131;
+  
+  }
+  
+  
+  .footer-content p{
+  
+  max-width:700px;
+  
+  margin:
+  0 auto 25px;
+  
+  color:#bbbbbb;
+  
+  line-height:1.7;
+  
+  }
+  
+  
+  
+  .footer-links{
+  
+  display:flex;
+  
+  justify-content:center;
+  
+  gap:30px;
+  
+  flex-wrap:wrap;
+  
+  margin-bottom:30px;
+  
+  }
+  
+  
+  .footer-links a{
+  
+  color:white;
+  
+  text-decoration:none;
+  
+  transition:.3s;
+  
+  }
+  
+  
+  .footer-links a:hover{
+  
+  color:#00E5FF;
+  
+  text-shadow:
+  0 0 15px #00E5FF;
+  
+  }
+  
+  
+  
+  /* Neon animation */
+  
+  
+  @keyframes glow{
+  
+  from{
+  
+  box-shadow:
+  0 0 25px rgba(255,49,49,.3);
+  
+  }
+  
+  
+  to{
+  
+  box-shadow:
+  0 0 55px rgba(0,229,255,.45);
+  
+  }
+  
+  }
+  
+  
+  
+  /* Scroll reveal animation */
+  
+  
+  .reveal{
+  
+  opacity:0;
+  
+  transform:
+  translateY(60px);
+  
+  transition:
+  all 1s ease;
+  
+  }
+  
+  
+  .reveal.active{
+  
+  opacity:1;
+  
+  transform:
+  translateY(0);
+  
+  }
+  
+  
+  
+  /* Extra Mobile Optimization */
+  
+  
+  @media(max-width:600px){
+  
+  
+  .hero{
+  
+  padding-top:140px;
+  
+  }
+  
+  
+  .hero h1{
+  
+  font-size:2.1rem;
+  
+  }
+  
+  
+  .logo,
+  .footer-logo{
+  
+  font-size:1.5rem;
+  
+  }
+  
+  
+  .whatsapp-box{
+  
+  padding:35px 20px;
+  
+  }
+  
+  
+  .whatsapp-box h3{
+  
+  font-size:1.5rem;
+  
+  }
+  
+  
+  .bmi-card{
+  
+  padding:30px 20px;
+  
+  }
+  
+  
+  .bmi-card h3{
+  
+  font-size:1.5rem;
+  
+  }
+  
+  
+  }
+  
+  
+  </style>
+  
+  
+  
+  <!-- Final JavaScript -->
+  
+  
+  <script>
+  
+  
+  /* Scroll reveal effect */
+  
+  
+  const sections =
+  document.querySelectorAll("section");
+  
+  
+  const observer =
+  new IntersectionObserver((entries)=>{
+  
+  
+  entries.forEach(entry=>{
+  
+  
+  if(entry.isIntersecting){
+  
+  
+  entry.target.classList.add("active");
+  
+  
+  }
+  
+  
+  });
+  
+  
+  },{
+  threshold:0.2
+  });
+  
+  
+  sections.forEach(section=>{
+  
+  
+  section.classList.add("reveal");
+  
+  
+  observer.observe(section);
+  
+  
+  });
+  
+  
+  
+  /* Mobile menu button animation */
+  
+  const menu =
+  document.querySelector(".menu-btn");
+  
+  
+  menu.addEventListener("click",()=>{
+  
+  
+  if(menu.innerHTML==="☰"){
+  
+  menu.innerHTML="✕";
+  
+  
+  }
+  else{
+  
+  menu.innerHTML="☰";
+  
+  }
+  
+  
+  });
+  
+  
+  </script>
+  
+  
+  </body>
+  
+  </html>
